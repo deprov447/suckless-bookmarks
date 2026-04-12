@@ -1,0 +1,22 @@
+info:
+  name: Delete bookmark
+  type: http
+  seq: 2
+
+http:
+  method: DELETE
+  url: http://localhost:5000/bookmark?id=1
+  params:
+    - name: id
+      value: "1"
+      type: query
+  body:
+    type: json
+    data: ""
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,22 @@
+info:
+  name: Create bookmark
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://localhost:5000/bookmark
+  body:
+    type: json
+    data: |-
+      {
+        "Title": "bookmark2",
+        "Url": "https://cgt.com"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
