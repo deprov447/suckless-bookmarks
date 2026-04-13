@@ -3,7 +3,7 @@ package bookmarks
 import (
 	"database/sql"
 
-	_ "github.com/mattn/go-sqlite3"
+	_ "modernc.org/sqlite"
 )
 
 type Store struct {
@@ -19,7 +19,7 @@ func NewSQLiteStore(dbFile string) (*Store, error) {
 		url TEXT NOT NULL
 	);`
 
-	db, err := sql.Open("sqlite3", dbFile+"?_journal_mode=WAL")
+	db, err := sql.Open("sqlite", dbFile+"?_journal_mode=WAL")
 	if err != nil {
 		return nil, err
 	}
