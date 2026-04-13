@@ -4,9 +4,11 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"time"
 
 	"bookmark-min/internal/bookmarks"
 	"bookmark-min/internal/httpapi"
+	"bookmark-min/internal/web"
 )
 
 func main() {
@@ -16,12 +18,24 @@ func main() {
 	}
 	defer store.Close()
 
+	site, err := web.NewSite()
+	if err != nil {
+		log.Fatal(err)
+	}
+
 	mux := http.NewServeMux()
 	httpapi.RegisterRoutes(mux, store)
-	mux.Handle("/", http.FileServer(http.Dir("./static")))
+	mux.Handle("/", site)
 
 	port := ":5000"
 	fmt.Println("Server is running on port" + port)
 
-	log.Fatal(http.ListenAndServe(port, mux))
+	server := &http.Server{
+		Addr:              port,
+		Handler:           mux,
+		ReadHeaderTimeout: 2 * time.Second,
+		IdleTimeout:       30 * time.Second,
+	}
+
+	log.Fatal(server.ListenAndServe())
 }
