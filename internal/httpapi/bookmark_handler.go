@@ -91,3 +91,28 @@ func (h *BookmarkHandler) DeleteBookmark(w http.ResponseWriter, r *http.Request)
 
 	w.WriteHeader(http.StatusNoContent)
 }
+
+func (h *BookmarkHandler) PatchBookmark(w http.ResponseWriter, r *http.Request) {
+	defer r.Body.Close()
+
+	var payload struct {
+		ID     string `json:"id"`
+		Pinned bool   `json:"pinned"`
+	}
+	if err := json.NewDecoder(r.Body).Decode(&payload); err != nil {
+		respond.Error(w, http.StatusBadRequest, err)
+		return
+	}
+
+	if payload.ID == "" {
+		respond.Error(w, http.StatusBadRequest, errors.New("no id in request body"))
+		return
+	}
+
+	if err := h.store.Pin(payload.ID, payload.Pinned); err != nil {
+		respond.Error(w, http.StatusInternalServerError, err)
+		return
+	}
+
+	w.WriteHeader(http.StatusNoContent)
+}

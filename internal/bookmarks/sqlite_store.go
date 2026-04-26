@@ -25,7 +25,9 @@ func NewSQLiteStore(dbFile string) (*Store, error) {
 		id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
 		created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 		title TEXT NOT NULL,
-		url TEXT NOT NULL
+		url TEXT NOT NULL,
+		pinned BOOLEAN NOT NULL DEFAULT 0,
+		pinned_at DATETIME
 	);`
 
 	db, err := sql.Open("sqlite", dbFile+"?_journal_mode=WAL")
@@ -86,9 +88,9 @@ func (s *Store) reloadCache() error {
 
 func (s *Store) loadAllFromDB() ([]Bookmark, error) {
 	rows, err := s.db.Query(`
-		SELECT id, created_at, title, url
+		SELECT id, created_at, title, url, pinned
 		FROM bookmarks
-		ORDER BY created_at DESC
+		ORDER BY pinned_at DESC NULLS LAST, created_at DESC
 	`)
 	if err != nil {
 		return nil, err
@@ -98,7 +100,7 @@ func (s *Store) loadAllFromDB() ([]Bookmark, error) {
 	var data []Bookmark
 	for rows.Next() {
 		var item Bookmark
-		if err := rows.Scan(&item.ID, &item.CreatedAt, &item.Title, &item.URL); err != nil {
+		if err := rows.Scan(&item.ID, &item.CreatedAt, &item.Title, &item.URL, &item.Pinned); err != nil {
 			return nil, err
 		}
 		data = append(data, item)
@@ -231,12 +233,34 @@ func (s *Store) Delete(id string) (int, error) {
 	return int(rowsDeleted), nil
 }
 
+func (s *Store) Pin(id string, pinned bool) error {
+	var err error
+	if pinned {
+		_, err = s.db.Exec(`
+			UPDATE bookmarks
+			SET pinned = 1, pinned_at = CURRENT_TIMESTAMP
+			WHERE id = ?
+		`, id)
+	} else {
+		_, err = s.db.Exec(`
+			UPDATE bookmarks
+			SET pinned = 0, pinned_at = NULL
+			WHERE id = ?
+		`, id)
+	}
+	if err != nil {
+		return err
+	}
+
+	return s.reloadCache()
+}
+
 func (s *Store) findByIDFromDB(id int64) (Bookmark, error) {
 	var item Bookmark
 	err := s.db.QueryRow(`
-		SELECT id, created_at, title, url
+		SELECT id, created_at, title, url, pinned
 		FROM bookmarks
 		WHERE id = ?
-	`, id).Scan(&item.ID, &item.CreatedAt, &item.Title, &item.URL)
+	`, id).Scan(&item.ID, &item.CreatedAt, &item.Title, &item.URL, &item.Pinned)
 	return item, err
 }

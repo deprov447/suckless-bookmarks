@@ -44,6 +44,12 @@ button {
 .bookmarkDeleteBtn {
     visibility: hidden;
 }
+.bookmarkPinBtn {
+    visibility: hidden;
+}
 #bookmarkList {
+    list-style-type: devanagari;
+}
+#pinnedList {
     list-style-type: devanagari;
 }

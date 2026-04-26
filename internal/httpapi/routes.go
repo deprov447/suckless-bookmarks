@@ -12,6 +12,7 @@ type methodRoute struct {
 	options http.HandlerFunc
 	get     http.HandlerFunc
 	post    http.HandlerFunc
+	patch   http.HandlerFunc
 	delete  http.HandlerFunc
 }
 
@@ -34,6 +35,11 @@ func (rt methodRoute) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			rt.post(w, r)
 			return
 		}
+	case http.MethodPatch:
+		if rt.patch != nil {
+			rt.patch(w, r)
+			return
+		}
 	case http.MethodDelete:
 		if rt.delete != nil {
 			rt.delete(w, r)
@@ -50,13 +56,14 @@ func RegisterRoutes(mux *http.ServeMux, store *bookmarks.Store) {
 		options: handler.OptionsBookmark,
 		get:     handler.GetBookmarks,
 		post:    handler.CreateBookmark,
+		patch:   handler.PatchBookmark,
 		delete:  handler.DeleteBookmark,
 	})
 }
 
 func allowBookmarkCORS(w http.ResponseWriter) {
 	w.Header().Set("Access-Control-Allow-Origin", "*")
-	w.Header().Set("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS")
+	w.Header().Set("Access-Control-Allow-Methods", "GET, POST, DELETE, PATCH, OPTIONS")
 	w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
 	w.Header().Set("Access-Control-Max-Age", "86400")
 }
