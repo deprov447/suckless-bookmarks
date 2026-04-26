@@ -1,26 +1,33 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bookmarks</title>
-<style>/*__INLINE_CSS__*/</style>
-</head>
-<body>
-<button id="openDialog">Add New Bookmark</button>
-<dialog id="inputDialog">
-<form method="dialog" id="popupForm">
-<h3>Enter Details</h3>
-<label>Title: <input type="text" id="titleInput" required></label><br>
-<label>URL: <input type="text" id="urlInput" required></label>
-<div style="margin-top:20px">
-<button type="button" id="cancelBtn">Cancel</button>
-<button type="submit">Submit</button>
-</div>
-</form>
-</dialog>
-<h1>Bookmarks</h1>
-<ul id="bookmark_list"></ul>
-<script>/*__INLINE_JS__*/</script>
-</body>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Bookmarks</title>
+        <style>
+            /*__INLINE_CSS__*/
+        </style>
+    </head>
+    <body>
+        <button id="openDialog">Add New Bookmark</button>
+        <dialog id="inputDialog">
+            <form method="dialog" id="popupForm">
+                <h3>Enter Details</h3>
+                <label
+                    >Title:
+                    <input type="text" id="titleInput" required /></label
+                ><br />
+                <label>URL: <input type="text" id="urlInput" required /></label>
+                <div style="margin-top: 20px">
+                    <button type="button" id="cancelBtn">Cancel</button>
+                    <button type="submit">Submit</button>
+                </div>
+            </form>
+        </dialog>
+        <h1>Bookmarks</h1>
+        <ul id="bookmarkList"></ul>
+        <script>
+            /*__INLINE_JS__*/
+        </script>
+    </body>
 </html>

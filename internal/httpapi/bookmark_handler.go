@@ -18,6 +18,10 @@ func NewBookmarkHandler(store *bookmarks.Store) *BookmarkHandler {
 	return &BookmarkHandler{store: store}
 }
 
+func (h *BookmarkHandler) OptionsBookmark(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNoContent)
+}
+
 func (h *BookmarkHandler) GetBookmarks(w http.ResponseWriter, r *http.Request) {
 	queryParams := r.URL.Query()
 	limit := 100
