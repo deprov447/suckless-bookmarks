@@ -24,6 +24,9 @@ internal/httpapi/           # HTTP handlers
 internal/web/               # Static web assets
   - site.go                 # Embedded HTML/CSS/JS
   - static/                 # Source files for web UI
+    - index.html            # Layout + sidebar service links (static list)
+    - styles.css            # Two-column grid, light/dark via prefers-color-scheme
+    - script.js             # Bookmark list CRUD
 ```
 
 ### Key Design Patterns

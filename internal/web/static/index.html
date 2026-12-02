@@ -3,6 +3,7 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <meta name="color-scheme" content="light dark" />
         <title>Bookmarks</title>
         <style>
             /*__INLINE_CSS__*/
@@ -10,6 +11,52 @@
     </head>
     <body>
         <button id="openDialog">Add New Bookmark</button>
+        <main class="layout">
+            <nav class="sidebar" aria-label="Homelab services">
+                <details open>
+                    <summary>Services</summary>
+                    <div class="navGroup">
+                        <h2>Monitoring</h2>
+                        <ul>
+                            <li><a href="https://beszel.home">Beszel</a></li>
+                        </ul>
+                    </div>
+                    <div class="navGroup">
+                        <h2>Media</h2>
+                        <ul>
+                            <li><a href="https://immich.home">Immich</a></li>
+                        </ul>
+                    </div>
+                    <div class="navGroup">
+                        <h2>Network</h2>
+                        <ul>
+                            <li><a href="http://pihole.home/admin/">Pi-hole</a></li>
+                        </ul>
+                    </div>
+                    <div class="navGroup">
+                        <h2>AI / Dev</h2>
+                        <ul>
+                            <li><a href="https://hermes.home">Hermes</a></li>
+                            <li><a href="https://litellm.home">LiteLLM</a></li>
+                            <li><a href="https://docs.home">Docs</a></li>
+                        </ul>
+                    </div>
+                    <div class="navGroup">
+                        <h2>Misc</h2>
+                        <ul>
+                            <li><a href="http://epaper-display.home/docs">E-Paper Display</a></li>
+                        </ul>
+                    </div>
+                </details>
+            </nav>
+            <div class="bookmarks">
+                <h1>Bookmarks</h1>
+                <h2 id="pinnedSection" style="display: none;">Pinned</h2>
+                <ul id="pinnedList"></ul>
+                <h2 id="normalSection">All</h2>
+                <ul id="bookmarkList"></ul>
+            </div>
+        </main>
         <dialog id="inputDialog">
             <form method="dialog" id="popupForm">
                 <h3>Enter Details</h3>
@@ -24,11 +71,6 @@
                 </div>
             </form>
         </dialog>
-        <h1>Bookmarks</h1>
-        <h2 id="pinnedSection" style="display: none;">Pinned</h2>
-        <ul id="pinnedList"></ul>
-        <h2 id="normalSection">All</h2>
-        <ul id="bookmarkList"></ul>
         <script>
             /*__INLINE_JS__*/
         </script>

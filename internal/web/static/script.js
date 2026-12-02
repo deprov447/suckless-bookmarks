@@ -6,7 +6,17 @@ const endpoint = "/bookmark",
   dialog = document.getElementById("inputDialog"),
   form = document.getElementById("popupForm"),
   titleInput = document.getElementById("titleInput"),
-  urlInput = document.getElementById("urlInput");
+  urlInput = document.getElementById("urlInput"),
+  navDetails = document.querySelector(".sidebar details"),
+  desktopMq = window.matchMedia("(min-width: 900.02px)");
+
+if (navDetails) {
+  const syncNav = (e) => {
+    if (e.matches) navDetails.open = true;
+  };
+  syncNav(desktopMq);
+  desktopMq.addEventListener("change", syncNav);
+}
 
 function createDeleteBtn(id, node) {
   const button = document.createElement("button");

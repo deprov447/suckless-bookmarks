@@ -1,12 +1,103 @@
+:root {
+    color-scheme: light dark;
+    --bg: #fff;
+    --fg: #111;
+    --muted: #6b6b6b;
+    --line: #e3e3e3;
+    --hover: #d3d3d3;
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #121212;
+        --fg: #e8e8e8;
+        --muted: #a3a3a3;
+        --line: #2c2c2c;
+        --hover: #3a3a3a;
+    }
+}
 html {
-    max-width: 70ch;
+    background: var(--bg);
+    color: var(--fg);
+}
+body {
     padding: 3em 1em;
-    margin: auto;
+    margin: 0;
     line-height: 1.75;
     font:
         1.25em/1.75 "Trebuchet MS",
         Helvetica,
         sans-serif;
+}
+.layout {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 70ch);
+    gap: 3rem;
+    align-items: start;
+    max-width: 110rem;
+    margin: auto;
+}
+a {
+    color: inherit;
+}
+.sidebar {
+    position: sticky;
+    top: 3em;
+    font-size: 0.9em;
+    line-height: 1.6;
+}
+.bookmarks h1 {
+    margin: 0 0 0.5em;
+}
+.sidebar summary {
+    cursor: pointer;
+    font-size: 0.8em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+}
+@media (min-width: 900.02px) {
+    .sidebar {
+        padding-top: 1em;
+    }
+    .sidebar summary {
+        display: none;
+    }
+    .sidebar details::details-content {
+        display: block;
+        content-visibility: visible;
+    }
+}
+.navGroup + .navGroup {
+    margin-top: 1.25em;
+}
+.navGroup h2 {
+    font-size: 0.8em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin: 0 0 0.25em;
+}
+.navGroup ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.navGroup a {
+    display: block;
+    padding: 0.1em 0;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+}
+.navGroup a:hover {
+    border-bottom-color: var(--hover);
+}
+.sidebar a:focus-visible,
+.bookmarkContainer a:focus-visible,
+button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
 }
 .bookmarkContainer {
     padding: 1ch;
@@ -16,10 +107,10 @@ html {
     border-left: 1px solid #0000;
 }
 .bookmarkContainer:hover {
-    border-left-color: #d3d3d3;
+    border-left-color: var(--hover);
 }
 .bookmarkContainer > a {
-    color: #000;
+    color: var(--fg);
     text-decoration: none;
     display: flex;
     flex-direction: column;
@@ -30,16 +121,39 @@ html {
 }
 .bookmarkUrl {
     font-size: 0.75em;
-    color: grey;
+    color: var(--muted);
 }
 button {
     padding: 1ch;
     border: 0;
+    background: var(--line);
+    color: var(--fg);
+    font: inherit;
+    font-size: 0.8em;
+    cursor: pointer;
+}
+button:hover {
+    background: var(--hover);
 }
 #openDialog {
+    margin: 0.5em;
     position: absolute;
     right: 0;
     top: 0;
+}
+dialog {
+    background: var(--bg);
+    color: var(--fg);
+    border: 1px solid var(--line);
+    padding: 1.5em;
+}
+dialog input {
+    background: var(--bg);
+    color: var(--fg);
+    border: 1px solid var(--line);
+    padding: 0.25em;
+    font: inherit;
+    font-size: 0.9em;
 }
 .bookmarkDeleteBtn {
     visibility: hidden;
@@ -52,4 +166,26 @@ button {
 }
 #pinnedList {
     list-style-type: devanagari;
+}
+@media (max-width: 900.01px) {
+    body {
+        padding: 3em 1em 1.5em;
+    }
+    .layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5em;
+    }
+    .sidebar {
+        position: static;
+    }
+    .sidebar details {
+        border: 1px solid var(--line);
+        padding: 0.5em 0.75em;
+    }
+    .sidebar summary {
+        display: list-item;
+    }
+    .sidebar details[open] > summary {
+        margin-bottom: 0.5em;
+    }
 }
